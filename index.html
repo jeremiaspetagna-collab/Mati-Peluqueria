@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarberCraft — El Arte del Corte</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #9A7A2E;
+    --black: #0D0D0D;
+    --dark: #1A1A1A;
+    --dark2: #232323;
+    --dark3: #2E2E2E;
+    --gray: #6B6B6B;
+    --light-gray: #ABABAB;
+    --cream: #F5F0E8;
+    --white: #FAFAFA;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 5%;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--light-gray);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      0deg,
+      var(--gold) 0px,
+      var(--gold) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 680px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-eyebrow span {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--light-gray);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.85rem 2.2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    padding: 0.85rem 2.2rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .hero-badges {
+    position: absolute;
+    right: 5%;
+    bottom: 12%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .badge {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .badge-txt {
+    font-size: 0.78rem;
+    color: var(--light-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 5%; }
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+  .section-eyebrow span {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    color: var(--light-gray);
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* SERVICIOS / PRECIOS */
+  #servicios { background: var(--dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: rgba(201,168,76,0.15);
+  }
+
+  .service-card {
+    background: var(--dark);
+    padding: 2.2rem 2rem;
+    position: relative;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--dark2); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    font-size: 1.3rem;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.87rem;
+    color: var(--gray);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+  .price-currency {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .price-note {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  .service-badge-new {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+  }
+
+  /* OFERTAS */
+  #ofertas { background: var(--black); }
+
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .offer-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .offer-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .offer-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 1.2rem;
+  }
+
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .offer-desc {
+    font-size: 0.87rem;
+    color: var(--gray);
+    line-height: 1.65;
+    margin-bottom: 1.4rem;
+  }
+
+  .offer-price-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .offer-price-new {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+
+  .offer-price-old {
+    font-size: 1rem;
+    color: var(--gray);
+    text-decoration: line-through;
+  }
+
+  .offer-save {
+    margin-left: auto;
+    background: var(--gold-dark);
+    color: var(--cream);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    text-transform: uppercase;
+  }
+
+  .offer-validity {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* GALERÍA / SOBRE NOSOTROS */
+  #nosotros {
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .about-content {
+    padding: 6rem 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about-visual {
+    background: var(--dark2);
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+  }
+
+  .about-center-icon {
+    position: relative;
+    width: 140px; height: 140px;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+
+  .about-center-icon::before, .about-center-icon::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .about-center-icon::before { inset: -14px; }
+  .about-center-icon::after { inset: -28px; }
+
+  .about-text {
+    color: var(--light-gray);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .stat-item { border-top: 1px solid rgba(201,168,76,0.2); padding-top: 1rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--gray); letter-spacing: 0.05em; }
+
+  /* GALERÍA FOTOS */
+  #galeria { background: var(--black); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 6px;
+  }
+
+  .gallery-item {
+    background: var(--dark2);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: 1px solid rgba(201,168,76,0.05);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .gallery-item:hover { border-color: rgba(201,168,76,0.3); }
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: 1;
+    font-size: 4rem;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(201,168,76,0.0);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    transition: background 0.25s;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(201,168,76,0.08); }
+
+  .gallery-label {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .gallery-item:hover .gallery-label { opacity: 1; }
+
+  /* PROCESO / PASOS */
+  #proceso { background: var(--dark); }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .steps-row::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  }
+
+  .step-item {
+    padding: 0 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border: 1px solid var(--gold);
+    background: var(--dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* RESEÑAS */
+  #resenas { background: var(--black); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .review-card {
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 1.8rem;
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: rgba(201,168,76,0.3); }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .review-text {
+    font-size: 0.92rem;
+    color: var(--light-gray);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 1.4rem;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .review-avatar {
+    width: 38px; height: 38px;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .review-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  /* AGENDA / CONTACTO */
+  #agenda { background: var(--dark); }
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+  .contact-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .contact-val {
+    font-size: 0.95rem;
+    color: var(--light-gray);
+    line-height: 1.6;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .hour-row {
+    font-size: 0.85rem;
+    color: var(--gray);
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .hour-day { color: var(--light-gray); }
+
+  /* FORM */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .form-group label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.12);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+  .form-group select option { background: var(--dark2); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 5% 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; font-size: 1.6rem; }
+  .footer-brand p { font-size: 0.87rem; color: var(--gray); line-height: 1.7; max-width: 280px; }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a {
+    font-size: 0.87rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── HAMBURGER ─── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--white);
+    transition: transform 0.3s, opacity 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(13,13,13,0.98);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mobile-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.8rem 2.4rem;
+    margin-top: 1rem;
+  }
+
+  /* ─── TABLET: 768px – 1024px ─── */
+  @media (max-width: 1024px) {
+    section { padding: 5rem 5%; }
+
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .steps-row { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .steps-row::before { display: none; }
+
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-brand { grid-column: span 2; }
+
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    .offers-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ─── MOBILE: hasta 768px ─── */
+  @media (max-width: 768px) {
+    /* Nav */
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    /* Hero */
+    .hero { padding: 7rem 5% 4rem; min-height: auto; }
+    .hero h1 { font-size: 2.6rem; }
+    .hero-sub { font-size: 0.95rem; }
+    .hero-badges { display: none; }
+    .hero-btns { flex-direction: column; gap: 0.8rem; }
+    .btn-primary, .btn-outline { text-align: center; padding: 0.85rem 1.5rem; }
+
+    /* Secciones */
+    section { padding: 4rem 5%; }
+    .section-title { font-size: 1.8rem; }
+
+    /* Servicios */
+    .services-grid { grid-template-columns: 1fr; gap: 1px; }
+
+    /* Ofertas */
+    .offers-grid { grid-template-columns: 1fr; }
+
+    /* Pasos */
+    .steps-row { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps-row::before { display: none; }
+    .step-item { padding: 0 0 1.5rem; text-align: left; display: flex; gap: 1.2rem; align-items: flex-start; }
+    .step-num { margin-bottom: 0; flex-shrink: 0; width: 48px; height: 48px; font-size: 1rem; }
+
+    /* Nosotros */
+    #nosotros { grid-template-columns: 1fr; }
+    .about-visual { min-height: 200px; }
+    .about-content { padding: 3rem 5%; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+
+    /* Galería */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 1; font-size: 3rem; }
+
+    /* Reseñas */
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    /* Agenda */
+    .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hours-grid { grid-template-columns: 1fr; }
+
+    /* Footer */
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-brand { grid-column: auto; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* ─── MOBILE CHICO: hasta 400px ─── */
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 2rem; }
+    .nav-logo { font-size: 1.2rem; }
+    .badge-num { font-size: 1.5rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: auto; }
+    .about-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Barber<span>Craft</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#ofertas">Ofertas</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#agenda" class="nav-cta">Reservar</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENÚ MOBILE -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#servicios" class="mobile-link">Servicios</a>
+  <a href="#ofertas" class="mobile-link">Ofertas</a>
+  <a href="#nosotros" class="mobile-link">Nosotros</a>
+  <a href="#galeria" class="mobile-link">Galería</a>
+  <a href="#resenas" class="mobile-link">Reseñas</a>
+  <a href="#agenda" class="mobile-link mobile-cta">Reservar turno</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Peluquería & Barbería de Autor</span>
+    </div>
+    <h1>El arte<br>del <em>corte</em><br>perfecto.</h1>
+    <p class="hero-sub">Más de 12 años dando forma a estilos únicos. Cada cliente, una obra. Cada sesión, una experiencia que va mucho más allá del corte.</p>
+    <div class="hero-btns">
+      <a href="#agenda" class="btn-primary">Reservar turno</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="badge">
+      <div class="badge-num">12+</div>
+      <div class="badge-txt">Años de<br>experiencia</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num">3k+</div>
+      <div class="badge-txt">Clientes<br>satisfechos</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num">★4.9</div>
+      <div class="badge-txt">Calificación<br>promedio</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-header">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Nuestros servicios</span>
+    </div>
+    <h2 class="section-title">Precios &amp; <em>cortes</em></h2>
+    <p class="section-sub">Cada servicio incluye asesoramiento personalizado, lavado con productos premium y acabado profesional.</p>
+  </div>
+
+  <div class="services-grid fade-in">
+
+    <div class="service-card">
+      <div class="service-icon">✂</div>
+      <div class="service-name">Corte Clásico</div>
+      <div class="service-desc">El corte de caballero definitivo. Tijera, navaja y acabado impecable. Para el hombre que valora la tradición y la elegancia.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">3.500</span>
+        <span class="price-note">/ sesión</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="font-size:1.1rem">🪒</div>
+      <div class="service-name">Afeitado con Navaja</div>
+      <div class="service-desc">Ritual completo: toalla caliente, aceite de preafeitado, navaja afilada y bálsamo calmante. Una experiencia de lujo.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">2.800</span>
+        <span class="price-note">/ sesión</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-badge-new">Popular</div>
+      <div class="service-icon" style="font-size:1.1rem">💈</div>
+      <div class="service-name">Corte + Barba</div>
+      <div class="service-desc">La combinación perfecta. Corte de cabello a medida más perfilado y diseño de barba. Salís transformado.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">5.500</span>
+        <span class="price-note">/ combo</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="font-size:1.1rem">🎨</div>
+      <div class="service-name">Coloración</div>
+      <div class="service-desc">Mechas, tintura completa o decoloración. Utilizamos productos de primera línea para proteger y realzar tu cabello.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">7.000</span>
+        <span class="price-note">/ desde</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="font-size:1.1rem">⚡</div>
+      <div class="service-name">Fade & Degradé</div>
+      <div class="service-desc">Skin fade, taper fade o drop fade. Líneas perfectas y transiciones suaves que definen el estilo urbano actual.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">4.200</span>
+        <span class="price-note">/ sesión</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-badge-new">Nuevo</div>
+      <div class="service-icon" style="font-size:1.1rem">🌿</div>
+      <div class="service-name">Tratamiento Capilar</div>
+      <div class="service-desc">Hidratación profunda, queratina express o tratamiento anticaída. Tu cabello merece los mejores cuidados.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">6.000</span>
+        <span class="price-note">/ desde</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="font-size:1.1rem">👶</div>
+      <div class="service-name">Corte Infantil</div>
+      <div class="service-desc">Para los más chicos hasta 12 años. Ambiente amigable, paciencia y resultado que encanta a chicos y grandes.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">2.200</span>
+        <span class="price-note">/ sesión</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="font-size:1.1rem">✦</div>
+      <div class="service-name">Paquete VIP</div>
+      <div class="service-desc">Corte + Barba + Tratamiento + Mascarilla facial. La experiencia completa de barbería de autor para ocasiones especiales.</div>
+      <div class="service-price">
+        <span class="price-currency">$</span>
+        <span class="price-amount">10.000</span>
+        <span class="price-note">/ paquete</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OFERTAS -->
+<section id="ofertas">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Ofertas vigentes</span>
+    </div>
+    <h2 class="section-title">Promociones &amp; <em>descuentos</em></h2>
+    <p class="section-sub">Aprovechá nuestras ofertas del mes y ahorrá sin resignar calidad.</p>
+  </div>
+
+  <div class="offers-grid">
+
+    <div class="offer-card fade-in">
+      <div class="offer-tag">Lunes y Martes</div>
+      <div class="offer-title">2×1 en Corte Clásico</div>
+      <div class="offer-desc">Traé a un amigo cualquier lunes o martes y ambos pagan un solo corte. Válido durante todo el mes.</div>
+      <div class="offer-price-row">
+        <span class="offer-price-new">$3.500</span>
+        <span class="offer-price-old">$7.000</span>
+        <span class="offer-save">50% off</span>
+      </div>
+      <div class="offer-validity">📅 Válido hasta el 31 de mayo</div>
+    </div>
+
+    <div class="offer-card fade-in">
+      <div class="offer-tag">Estudiantes</div>
+      <div class="offer-title">20% off con DNI</div>
+      <div class="offer-desc">Presentá tu libreta universitaria o DNI con condición estudiantil y obtené 20% de descuento en cualquier servicio.</div>
+      <div class="offer-price-row">
+        <span class="offer-price-new">desde $2.800</span>
+        <span class="offer-price-old">desde $3.500</span>
+        <span class="offer-save">20% off</span>
+      </div>
+      <div class="offer-validity">📅 Permanente</div>
+    </div>
+
+    <div class="offer-card fade-in">
+      <div class="offer-tag">Primera visita</div>
+      <div class="offer-title">Bienvenida al estudio</div>
+      <div class="offer-desc">La primera vez que venís, el lavado y el asesoramiento de estilo son completamente sin cargo. Para que nos conozcamos.</div>
+      <div class="offer-price-row">
+        <span class="offer-price-new">Lavado gratis</span>
+      </div>
+      <div class="offer-validity">📅 Solo primera visita</div>
+    </div>
+
+    <div class="offer-card fade-in">
+      <div class="offer-tag">Pack mensual</div>
+      <div class="offer-title">Suscripción Barber</div>
+      <div class="offer-desc">4 cortes al mes por un precio fijo. Turno prioritario, sin espera y 15% off en productos de la tienda.</div>
+      <div class="offer-price-row">
+        <span class="offer-price-new">$12.000</span>
+        <span class="offer-price-old">$16.000</span>
+        <span class="offer-save">25% off</span>
+      </div>
+      <div class="offer-validity">📅 Inscripción abierta</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Cómo trabajamos</span>
+    </div>
+    <h2 class="section-title">Tu experiencia,<br><em>paso a paso</em></h2>
+  </div>
+
+  <div class="steps-row fade-in">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">Reservá tu turno</div>
+      <div class="step-desc">Online, WhatsApp o por teléfono. Elegís día, horario y servicio sin complicaciones.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">Asesoramiento</div>
+      <div class="step-desc">Charlamos sobre tu estilo, tipo de cabello y lo que buscás. La base de un corte perfecto.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">La magia sucede</div>
+      <div class="step-desc">Trabajamos con precisión y pasión. Cada detalle importa: tijera, navaja, máquina.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">Salís renovado</div>
+      <div class="step-desc">Acabado con productos premium y consejos para mantener tu look hasta el próximo turno.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about-visual">
+    <div class="about-pattern"></div>
+    <div class="about-center-icon">✂</div>
+  </div>
+  <div class="about-content fade-in">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Nuestra historia</span>
+    </div>
+    <h2 class="section-title">Más que una<br><em>peluquería</em></h2>
+    <div class="gold-divider"></div>
+    <p class="about-text">BarberCraft nació en 2012 de la mano de Alejandro Pérez, barbero de oficio con formación en Buenos Aires y Madrid. Lo que empezó como un pequeño local en el centro de Mar del Plata hoy es un referente del estilo masculino en la ciudad.</p>
+    <p class="about-text">Cada corte es una conversación. Escuchamos, aconsejamos y ejecutamos con la precisión que tu imagen merece. Usamos únicamente productos profesionales de origen europeo y argentino de primera línea.</p>
+    <div class="about-stats">
+      <div class="stat-item">
+        <span class="stat-num">12+</span>
+        <span class="stat-label">años de trayectoria</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3.200+</span>
+        <span class="stat-label">clientes activos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label">barberos certificados</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">★4.9</span>
+        <span class="stat-label">calificación promedio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Trabajos recientes</span>
+    </div>
+    <h2 class="section-title">Nuestra <em>galería</em></h2>
+    <p class="section-sub">Una pequeña muestra de lo que hacemos cada día.</p>
+  </div>
+
+  <div class="gallery-grid fade-in">
+    <div class="gallery-item" style="font-size:5rem; background:#1e1a14;">
+      ✂
+      <div class="gallery-overlay"><span class="gallery-label">Corte Clásico</span></div>
+    </div>
+    <div class="gallery-item" style="background:#161a1e;">
+      💈
+      <div class="gallery-overlay"><span class="gallery-label">Fade</span></div>
+    </div>
+    <div class="gallery-item" style="background:#1a1614;">
+      🪒
+      <div class="gallery-overlay"><span class="gallery-label">Afeitado</span></div>
+    </div>
+    <div class="gallery-item" style="background:#141a17;">
+      🌿
+      <div class="gallery-overlay"><span class="gallery-label">Tratamiento</span></div>
+    </div>
+    <div class="gallery-item" style="background:#1a181e;">
+      🎨
+      <div class="gallery-overlay"><span class="gallery-label">Coloración</span></div>
+    </div>
+    <div class="gallery-item" style="background:#1a1614;">
+      ⚡
+      <div class="gallery-overlay"><span class="gallery-label">Diseño</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Qué dicen nuestros clientes</span>
+    </div>
+    <h2 class="section-title"><em>Reseñas</em> reales</h2>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"El mejor lugar para cortarse el pelo en Mar del Plata, sin dudas. Alejandro me entiende perfecto desde el primer día. Nunca voy a ningún otro lado."</div>
+      <div class="review-author">
+        <div class="review-avatar">MG</div>
+        <div>
+          <div class="review-name">Martín González</div>
+          <div class="review-date">Hace 2 semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Fui por el afeitado con navaja y fue una experiencia increíble. El ritual completo, la toalla caliente, el bálsamo... se nota la diferencia de verdad."</div>
+      <div class="review-author">
+        <div class="review-avatar">LR</div>
+        <div>
+          <div class="review-name">Lucas Ramírez</div>
+          <div class="review-date">Hace 1 mes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Llevé a mi hijo por primera vez y quedó feliz. Los chicos de BarberCraft tienen una paciencia increíble. Lo atendieron de diez y sin llantos."</div>
+      <div class="review-author">
+        <div class="review-avatar">CF</div>
+        <div>
+          <div class="review-name">Carolina Figueroa</div>
+          <div class="review-date">Hace 3 semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">"El pack mensual es una genialidad. Turno prioritario, nunca espero, y mis 4 cortes del mes ya los tengo asegurados. Lo mejor para los que somos constantes."</div>
+      <div class="review-author">
+        <div class="review-avatar">JP</div>
+        <div>
+          <div class="review-name">Julián Peralta</div>
+          <div class="review-date">Hace 2 meses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"El fade que me hicieron quedó perfectísimo. Hay que ver con qué precisión trabajan. Tres semanas después y sigue tomado. Volvería siempre."</div>
+      <div class="review-author">
+        <div class="review-avatar">NS</div>
+        <div>
+          <div class="review-name">Nicolás Sosa</div>
+          <div class="review-date">Hace 1 semana</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"El paquete VIP para mi cumpleaños fue un regalo que me dieron mis amigos. Salí sintiéndome una persona completamente distinta. Recomiendo 100%."</div>
+      <div class="review-author">
+        <div class="review-avatar">EM</div>
+        <div>
+          <div class="review-name">Esteban Molina</div>
+          <div class="review-date">Hace 3 semanas</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Reservas & Contacto</span>
+    </div>
+    <h2 class="section-title">Agendá tu <em>turno</em></h2>
+    <p class="section-sub">Elegí fecha y horario. El sistema verifica disponibilidad en tiempo real y le avisa al dueño por WhatsApp automáticamente.</p>
+  </div>
+
+  <div class="contact-wrap">
+
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Dirección</div>
+          <div class="contact-val">San Martín 2400, piso 1,<br>Mar del Plata, Buenos Aires</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Teléfono & WhatsApp</div>
+          <div class="contact-val">+54 223 692-5624</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">jeremiaspetagna@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Horarios de atención</div>
+          <div class="hours-grid">
+            <div class="hour-row"><span class="hour-day">Lunes</span><span>09–20hs</span></div>
+            <div class="hour-row"><span class="hour-day">Martes</span><span>09–20hs</span></div>
+            <div class="hour-row"><span class="hour-day">Miércoles</span><span>09–20hs</span></div>
+            <div class="hour-row"><span class="hour-day">Jueves</span><span>09–20hs</span></div>
+            <div class="hour-row"><span class="hour-day">Viernes</span><span>09–21hs</span></div>
+            <div class="hour-row"><span class="hour-day">Sábado</span><span>09–18hs</span></div>
+            <div class="hour-row"><span class="hour-day">Domingo</span><span>Cerrado</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLOTS DISPONIBLES -->
+      <div id="slots-panel" style="display:none; margin-top:0.5rem;">
+        <div class="contact-label" style="margin-bottom:0.8rem;">⏰ Horarios disponibles ese día</div>
+        <div id="slots-grid" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form class="contact-form fade-in" id="reserva-form" onsubmit="handleReserva(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" id="f-nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" id="f-telefono" placeholder="223 xxxxxxx">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Servicio *</label>
+        <select id="f-servicio" required>
+          <option value="" disabled selected>— Elegí un servicio —</option>
+          <option value="Corte Clásico — $3.500" data-dur="45">Corte Clásico — $3.500</option>
+          <option value="Afeitado con Navaja — $2.800" data-dur="30">Afeitado con Navaja — $2.800</option>
+          <option value="Corte + Barba — $5.500" data-dur="60">Corte + Barba — $5.500</option>
+          <option value="Coloración — desde $7.000" data-dur="90">Coloración — desde $7.000</option>
+          <option value="Fade & Degradé — $4.200" data-dur="50">Fade &amp; Degradé — $4.200</option>
+          <option value="Tratamiento Capilar — desde $6.000" data-dur="60">Tratamiento Capilar — desde $6.000</option>
+          <option value="Corte Infantil — $2.200" data-dur="30">Corte Infantil — $2.200</option>
+          <option value="Paquete VIP — $10.000" data-dur="120">Paquete VIP — $10.000</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha *</label>
+          <input type="date" id="f-fecha" required>
+        </div>
+        <div class="form-group">
+          <label>Horario *</label>
+          <select id="f-horario" required>
+            <option value="" disabled selected>— Elegí fecha primero —</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Disponibilidad inline -->
+      <div id="disp-msg" style="display:none; font-size:0.85rem; padding:0.7rem 1rem; border-left:3px solid var(--gold); background:rgba(201,168,76,0.07); color:var(--light-gray);"></div>
+
+      <div class="form-group">
+        <label>Comentarios (opcional)</label>
+        <textarea id="f-comentarios" placeholder="Pedido especial, preferencia de barbero..."></textarea>
+      </div>
+
+      <button type="submit" id="btn-reservar" class="btn-primary" style="align-self:flex-start; cursor:pointer; font-family:'DM Sans',sans-serif;">
+        Confirmar y enviar por WhatsApp →
+      </button>
+
+      <div id="form-msg" style="display:none; color:var(--gold); font-size:0.9rem; margin-top:0.8rem; padding:0.8rem 1rem; border:1px solid rgba(201,168,76,0.3); background:rgba(201,168,76,0.06);"></div>
+    </form>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">Barber<span style="color:var(--white)">Craft</span></div>
+      <p>Arte, precisión y estilo en cada corte. Mar del Plata, desde 2012. Más que una peluquería, una experiencia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Corte Clásico</a></li>
+        <li><a href="#servicios">Afeitado con Navaja</a></li>
+        <li><a href="#servicios">Corte + Barba</a></li>
+        <li><a href="#servicios">Fade & Degradé</a></li>
+        <li><a href="#servicios">Tratamientos</a></li>
+        <li><a href="#servicios">Paquete VIP</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Navegar</h4>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#ofertas">Promociones</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#agenda">Contacto</a></li>
+        <li><a href="#agenda">Reservar turno</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 BarberCraft — Mar del Plata. Todos los derechos reservados.</span>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Instagram">IG</a>
+      <a href="#" class="social-link" title="Facebook">FB</a>
+      <a href="#" class="social-link" title="WhatsApp">WA</a>
+      <a href="#" class="social-link" title="TikTok">TK</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── MENÚ HAMBURGUESA ────────────────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ─── SCROLL ANIMATIONS ───────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 60 ? '0.9rem 5%' : '1.25rem 5%';
+  });
+
+  // ─── CONFIGURACIÓN ───────────────────────────────────────────────
+  const OWNER_PHONE = '542236926524'; // WhatsApp del dueño (con código país)
+
+  // Horarios por día: [apertura, cierre] en minutos desde medianoche
+  const HORARIOS_DIA = { 0:null, 1:[540,1200], 2:[540,1200], 3:[540,1200], 4:[540,1200], 5:[540,1260], 6:[540,1080] };
+  // Duración del slot base (mínimo entre turnos) en minutos
+  const SLOT_BASE = 30;
+
+  // Duración de cada servicio (minutos)
+  const DURACIONES = {
+    'Corte Clásico — $3.500': 45,
+    'Afeitado con Navaja — $2.800': 30,
+    'Corte + Barba — $5.500': 60,
+    'Coloración — desde $7.000': 90,
+    'Fade & Degradé — $4.200': 50,
+    'Tratamiento Capilar — desde $6.000': 60,
+    'Corte Infantil — $2.200': 30,
+    'Paquete VIP — $10.000': 120
+  };
+
+  // ─── ALMACENAMIENTO DE TURNOS (localStorage) ─────────────────────
+  function getTurnos() {
+    try { return JSON.parse(localStorage.getItem('barbercraft_turnos') || '[]'); }
+    catch(e) { return []; }
+  }
+  function saveTurnos(arr) {
+    localStorage.setItem('barbercraft_turnos', JSON.stringify(arr));
+  }
+
+  // Limpiar turnos vencidos (más de 1 mes atrás)
+  function limpiarTurnosViejos() {
+    const limite = new Date();
+    limite.setMonth(limite.getMonth() - 1);
+    const turnos = getTurnos().filter(t => new Date(t.fecha + 'T' + t.hora) >= limite);
+    saveTurnos(turnos);
+  }
+  limpiarTurnosViejos();
+
+  // ─── GENERACIÓN DE SLOTS ─────────────────────────────────────────
+  function minToHora(min) {
+    const h = String(Math.floor(min / 60)).padStart(2, '0');
+    const m = String(min % 60).padStart(2, '0');
+    return `${h}:${m}`;
+  }
+  function horaToMin(h) {
+    const [hh, mm] = h.split(':').map(Number);
+    return hh * 60 + mm;
+  }
+
+  function getSlotsLibres(fechaStr, duracionServicio) {
+    const fecha = new Date(fechaStr + 'T12:00:00');
+    const diaSemana = fecha.getDay(); // 0=dom, 1=lun...
+    const rango = HORARIOS_DIA[diaSemana];
+    if (!rango) return [];
+
+    const [apertura, cierre] = rango;
+    const turnos = getTurnos().filter(t => t.fecha === fechaStr);
+
+    // Bloques ocupados: [inicio, fin) en minutos
+    const ocupados = turnos.map(t => {
+      const ini = horaToMin(t.hora);
+      return [ini, ini + (t.duracion || SLOT_BASE)];
+    });
+
+    const libres = [];
+    for (let slot = apertura; slot + duracionServicio <= cierre; slot += SLOT_BASE) {
+      const fin = slot + duracionServicio;
+      const choca = ocupados.some(([ini, finOc]) => slot < finOc && fin > ini);
+      if (!choca) libres.push(minToHora(slot));
+    }
+    return libres;
+  }
+
+  // ─── UI: FECHA MÍNIMA ─────────────────────────────────────────────
+  const inputFecha = document.getElementById('f-fecha');
+  const hoy = new Date();
+  const yyyy = hoy.getFullYear();
+  const mm = String(hoy.getMonth()+1).padStart(2,'0');
+  const dd = String(hoy.getDate()).padStart(2,'0');
+  inputFecha.min = `${yyyy}-${mm}-${dd}`;
+  // Máximo: 1 mes adelante
+  const maxDate = new Date(hoy);
+  maxDate.setMonth(maxDate.getMonth()+1);
+  inputFecha.max = `${maxDate.getFullYear()}-${String(maxDate.getMonth()+1).padStart(2,'0')}-${String(maxDate.getDate()).padStart(2,'0')}`;
+
+  // ─── UI: ACTUALIZAR HORARIOS AL CAMBIAR FECHA O SERVICIO ─────────
+  function actualizarSlots() {
+    const fecha = document.getElementById('f-fecha').value;
+    const servicioEl = document.getElementById('f-servicio');
+    const servicio = servicioEl.value;
+    const horarioSel = document.getElementById('f-horario');
+    const dispMsg = document.getElementById('disp-msg');
+    const slotsPanel = document.getElementById('slots-panel');
+    const slotsGrid = document.getElementById('slots-grid');
+
+    horarioSel.innerHTML = '<option value="" disabled selected>— Elegí fecha primero —</option>';
+    dispMsg.style.display = 'none';
+    slotsPanel.style.display = 'none';
+
+    if (!fecha) return;
+
+    // Verificar si es domingo
+    const diasNombre = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const fechaObj = new Date(fecha + 'T12:00:00');
+    if (fechaObj.getDay() === 0) {
+      horarioSel.innerHTML = '<option value="" disabled selected>— Cerrado los domingos —</option>';
+      dispMsg.innerHTML = '🚫 La barbería no abre los domingos. Elegí otro día.';
+      dispMsg.style.borderColor = '#c0392b';
+      dispMsg.style.display = 'block';
+      return;
+    }
+
+    const duracion = servicio ? (DURACIONES[servicio] || 45) : 45;
+    const libres = getSlotsLibres(fecha, duracion);
+
+    if (libres.length === 0) {
+      horarioSel.innerHTML = '<option value="" disabled selected>— Sin disponibilidad —</option>';
+      dispMsg.innerHTML = `📵 No hay turnos disponibles el ${diasNombre[fechaObj.getDay()]} ${fecha.split('-').reverse().join('/')} para ese servicio. Probá con otro día.`;
+      dispMsg.style.borderColor = '#c0392b';
+      dispMsg.style.display = 'block';
+      return;
+    }
+
+    // Poblar el select
+    horarioSel.innerHTML = '<option value="" disabled selected>— Elegí un horario —</option>';
+    libres.forEach(h => {
+      const op = document.createElement('option');
+      op.value = h;
+      op.textContent = `${h}hs`;
+      horarioSel.appendChild(op);
+    });
+
+    // Panel de slots visuales
+    slotsGrid.innerHTML = '';
+    libres.forEach(h => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = `${h}hs`;
+      btn.style.cssText = 'background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.35);color:var(--gold);padding:5px 12px;font-size:0.8rem;cursor:pointer;transition:background 0.15s;font-family:DM Sans,sans-serif;';
+      btn.onclick = () => { horarioSel.value = h; };
+      slotsGrid.appendChild(btn);
+    });
+    slotsPanel.style.display = 'block';
+
+    dispMsg.innerHTML = `✅ ${libres.length} horario${libres.length>1?'s':''} disponible${libres.length>1?'s':''} para ese día.`;
+    dispMsg.style.borderColor = 'var(--gold)';
+    dispMsg.style.display = 'block';
+  }
+
+  document.getElementById('f-fecha').addEventListener('change', actualizarSlots);
+  document.getElementById('f-servicio').addEventListener('change', actualizarSlots);
+
+  // ─── TABLA DE TURNOS DEL MES (para el mensaje al dueño) ──────────
+  function generarTablaTurnos() {
+    const ahora = new Date();
+    const finMes = new Date(ahora);
+    finMes.setMonth(finMes.getMonth() + 1);
+
+    const turnos = getTurnos()
+      .filter(t => {
+        const d = new Date(t.fecha + 'T' + t.hora);
+        return d >= ahora && d <= finMes;
+      })
+      .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+
+    if (turnos.length === 0) return 'No hay turnos registrados para el próximo mes.';
+
+    const diasNombre = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    let tabla = `*📋 TURNOS DEL MES — BarberCraft*\n`;
+    tabla += `Generado: ${ahora.toLocaleString('es-AR')}\n`;
+    tabla += `──────────────────────────────\n`;
+    tabla += `N° | Fecha          | Hora  | Cliente         | Servicio\n`;
+    tabla += `───┼────────────────┼───────┼─────────────────┼──────────────────────\n`;
+
+    turnos.forEach((t, i) => {
+      const d = new Date(t.fecha + 'T12:00:00');
+      const dia = diasNombre[d.getDay()];
+      const [yr, mo, dy] = t.fecha.split('-');
+      const fechaFmt = `${dia} ${dy}/${mo}/${yr}`;
+      const nombre = (t.nombre || '—').padEnd(15).substring(0, 15);
+      const servCorto = (t.servicio || '—').split(' — ')[0].padEnd(20).substring(0, 20);
+      tabla += `${String(i+1).padStart(2,' ')} | ${fechaFmt.padEnd(14)} | ${t.hora}  | ${nombre} | ${servCorto}\n`;
+    });
+
+    tabla += `──────────────────────────────\n`;
+    tabla += `Total: ${turnos.length} turno${turnos.length>1?'s':''}`;
+    return tabla;
+  }
+
+  // ─── MANEJO DEL FORMULARIO ────────────────────────────────────────
+  function handleReserva(e) {
+    e.preventDefault();
+
+    const nombre    = document.getElementById('f-nombre').value.trim();
+    const telefono  = document.getElementById('f-telefono').value.trim();
+    const servicio  = document.getElementById('f-servicio').value;
+    const fecha     = document.getElementById('f-fecha').value;
+    const hora      = document.getElementById('f-horario').value;
+    const comentarios = document.getElementById('f-comentarios').value.trim();
+    const dispMsg   = document.getElementById('disp-msg');
+    const formMsg   = document.getElementById('form-msg');
+
+    if (!hora) {
+      dispMsg.innerHTML = '⚠️ Por favor seleccioná un horario disponible.';
+      dispMsg.style.borderColor = '#e67e22';
+      dispMsg.style.display = 'block';
+      return;
+    }
+
+    const duracion = DURACIONES[servicio] || 45;
+
+    // Doble verificación: que el slot siga libre al momento de confirmar
+    const libres = getSlotsLibres(fecha, duracion);
+    if (!libres.includes(hora)) {
+      dispMsg.innerHTML = '❌ Ese horario ya fue tomado mientras completabas el formulario. Elegí otro por favor.';
+      dispMsg.style.borderColor = '#c0392b';
+      dispMsg.style.display = 'block';
+      actualizarSlots(); // refrescar
+      return;
+    }
+
+    // Guardar el turno
+    const nuevoTurno = { nombre, telefono, servicio, fecha, hora, duracion, comentarios, ts: Date.now() };
+    const turnos = getTurnos();
+    turnos.push(nuevoTurno);
+    saveTurnos(turnos);
+
+    // Formatear fecha
+    const diasNombre = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const [yr, mo, dy] = fecha.split('-');
+    const diaObj = new Date(fecha + 'T12:00:00');
+    const fechaLeg = `${diasNombre[diaObj.getDay()]} ${dy}/${mo}/${yr}`;
+
+    // ── MENSAJE AL DUEÑO ──────────────────────────────────────────
+    const tablaMes = generarTablaTurnos();
+    const msgDueno =
+`✂️ *NUEVO TURNO — BarberCraft*
+
+👤 *Cliente:* ${nombre}
+📱 *Teléfono:* ${telefono || 'No informado'}
+🗓️ *Fecha:* ${fechaLeg}
+⏰ *Hora:* ${hora}hs
+💈 *Servicio:* ${servicio}
+⏱️ *Duración estimada:* ${duracion} min
+${comentarios ? `💬 *Comentarios:* ${comentarios}` : ''}
+
+${tablaMes}`;
+
+    const urlDueno = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msgDueno)}`;
+
+    // Mostrar confirmación en pantalla
+    formMsg.innerHTML = `
+      ✅ <strong>¡Turno registrado!</strong><br>
+      <span style="font-size:0.83rem;color:var(--light-gray);">
+        Se abrirá WhatsApp para notificar al dueño. 
+        Si no se abre automáticamente, tocá el botón de abajo.
+      </span><br><br>
+      <a href="${urlDueno}" target="_blank" style="color:var(--gold);font-size:0.85rem;border:1px solid rgba(201,168,76,0.4);padding:6px 14px;text-decoration:none;display:inline-block;margin-top:4px;">
+        📲 Abrir WhatsApp →
+      </a>`;
+    formMsg.style.display = 'block';
+
+    // Refrescar slots
+    actualizarSlots();
+
+    // Resetear form (salvo fecha y servicio para UX)
+    document.getElementById('f-nombre').value = '';
+    document.getElementById('f-telefono').value = '';
+    document.getElementById('f-comentarios').value = '';
+    document.getElementById('f-horario').value = '';
+
+    // Abrir WhatsApp al dueño automáticamente
+    setTimeout(() => { window.open(urlDueno, '_blank'); }, 400);
+  }
+</script>
+</body>
+</html>
